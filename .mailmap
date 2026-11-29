@@ -1,0 +1,7 @@
+# .mailmap —— 统一历史提交的作者身份
+# 格式：正确姓名 <正确邮箱> <历史提交里用过的邮箱>
+# GitHub 会读取本文件重算贡献者图（约 24 小时后生效），不会改动任何提交对象
+
+# 2026-11-23 的 5 个提交（学期安排页 / 配色统一）误用了 BAKAMiku 账号的 noreply 邮箱，
+# 实际作者为 BaKaMiku39
+BaKaMiku <76647722+BaKaMiku39@users.noreply.github.com> <bakamiku@users.noreply.github.com>
