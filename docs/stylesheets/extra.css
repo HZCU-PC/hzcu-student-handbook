@@ -4,6 +4,34 @@
   --md-code-font: "SFMono-Regular", Consolas, monospace;
 }
 
+/* ---------- 外壳宽度：全站统一，左侧导航左边缘恒定 ---------- */
+
+/* 原来三种宽度并存：文档页走 Material 默认的 61rem 居中、轻首页 76rem、
+   论文页与仓库页 100%。容器一居中，左栏位置就等于「窗口宽 − 容器宽」/2，
+   于是切页面、拉窗口都会让导航整块横向漂移（实测 1100px→1920px 漂了 291px）。
+   统一铺满 + 左对齐后，左栏左边缘恒为 0，与页面和窗口宽度都无关。 */
+.md-header__inner,
+.md-main__inner.md-grid {
+  max-width: none;
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* 阅读型页面限制行宽：铺满之后正文会拉得过长，这里收窄并居中。
+   作用在 .md-typeset 而不是 .md-content__inner——后者是栅格列的子项，
+   margin:auto 在栅格轨道里不生效，正文会贴死在左栏边上。
+   只在桌面档生效：窄屏下 Material 靠 margin 给正文留白，
+   这里的 margin:auto 会把它清零，标题会顶到屏幕边。
+   工作台页（论文 / 仓库 / 轻首页 / 知识地图）有各自的内层容器，不受影响。 */
+@media (min-width: 1220px) {
+  body:not(:has(.repos-page)):not(:has(#papers-workbench)):not(:has(.zjuers-light)):not(:has(.km-embed)) .md-typeset {
+    max-width: 52rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
 /* Keep the empty home page spacious until real content is added. */
 .md-content__inner {
   min-height: 60vh;
@@ -197,21 +225,21 @@ body[data-md-color-scheme="slate"] .km-frame{background:#1e1e1e}
   display:flex;align-items:center;gap:1.2rem;
   margin:1rem 0 1.4rem;padding:1.1rem 1.2rem;
   border:1px solid var(--md-default-fg-color--lightest);
-  border-radius:12px;
+  border-radius:var(--radius-md);
   background:linear-gradient(135deg,rgba(31,95,168,.09),rgba(123,77,255,.055));
 }
 .km-entry-copy{flex:1;min-width:0}
 .km-entry-kicker{
-  display:block;font-size:.7rem;font-weight:700;letter-spacing:.08em;
+  display:block;font-size:var(--text-xs);font-weight:700;letter-spacing:.08em;
   color:var(--md-primary-fg-color);
 }
-.km-entry h2{font-size:1.15rem;line-height:1.4;margin:.2rem 0 .3rem;color:var(--md-default-fg-color)}
-.km-entry p{margin:0;font-size:.85rem;line-height:1.65;color:var(--md-default-fg-color--light)}
+.km-entry h2{font-size:var(--text-h3);line-height:1.4;margin:.2rem 0 .3rem;color:var(--md-default-fg-color)}
+.km-entry p{margin:0;font-size:var(--text-sm);line-height:1.65;color:var(--md-default-fg-color--light)}
 .km-entry-link{
   flex:none;display:inline-flex;align-items:center;gap:.3rem;
-  padding:.55rem .95rem;border-radius:999px;
+  padding:.55rem .95rem;border-radius:var(--radius-pill);
   background:var(--md-primary-fg-color);color:#fff!important;
-  font-size:.8rem;font-weight:600;text-decoration:none;
+  font-size:var(--text-sm);font-weight:600;text-decoration:none;
 }
 .km-entry-link:hover{filter:brightness(.94)}
 @media (max-width:600px){
@@ -219,13 +247,13 @@ body[data-md-color-scheme="slate"] .km-frame{background:#1e1e1e}
 }
 
 .km-entry-mark{
-  flex:none;width:50px;height:50px;border-radius:13px;
+  flex:none;width:50px;height:50px;border-radius:var(--radius-md);
   display:grid;place-items:center;
   background:linear-gradient(145deg,#003f88 0%,#0b5cab 56%,#1d77ce 100%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);
 }
 .km-entry-mark img{width:36px;height:39px;object-fit:contain}
 @media (max-width:600px){
-  .km-entry-mark{width:42px;height:42px;border-radius:11px}
+  .km-entry-mark{width:42px;height:42px;border-radius:var(--radius-md)}
   .km-entry-mark img{width:30px;height:33px}
 }

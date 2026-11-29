@@ -59,7 +59,7 @@
   align-items: baseline;
   gap: 9px;
   margin: 40px 0 12px;
-  font-size: 15.5px;
+  font-size: var(--text-h3);
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.5;
@@ -68,7 +68,7 @@
 
 .md-typeset h2.sp-h2::before {
   content: counter(sp, decimal-leading-zero);
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.08em;
   color: var(--sc-brand);
@@ -80,7 +80,7 @@
   margin-top: 44px;
   padding-top: 18px;
   border-top: 1px solid var(--sc-line);
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--sc-ink3);
   counter-increment: none;
 }
@@ -92,7 +92,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   border: 1px solid var(--sc-line);
-  border-radius: 11px;
+  border-radius: var(--radius-md);
   background: var(--sc-card);
   overflow: hidden;
   box-shadow: var(--sc-shadow);
@@ -104,12 +104,12 @@
 }
 
 .md-typeset .semester-stat:first-child { border-left: 0; }
-.md-typeset .semester-stat > span { display: block; font-size: 11px; color: var(--sc-ink3); letter-spacing: 0.02em; }
+.md-typeset .semester-stat > span { display: block; font-size: var(--text-xs); color: var(--sc-ink3); letter-spacing: 0.02em; }
 
 .md-typeset .semester-stat > b {
   display: block;
   margin-top: 1px;
-  font-size: 19px;
+  font-size: var(--text-h2);
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.35;
@@ -117,13 +117,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-.md-typeset .semester-stat > i { display: block; font-style: normal; font-size: 11px; color: var(--sc-ink3); line-height: 1.5; }
+.md-typeset .semester-stat > i { display: block; font-style: normal; font-size: var(--text-xs); color: var(--sc-ink3); line-height: 1.5; }
 .md-typeset .semester-stat.is-key > b { color: var(--sc-brand-ink); }
 
 /* ---------- 02 学期进度 ---------- */
 .md-typeset .semester-rail {
   border: 1px solid var(--sc-line);
-  border-radius: 11px;
+  border-radius: var(--radius-md);
   background: var(--sc-card);
   padding: 15px 18px 14px;
   box-shadow: var(--sc-shadow);
@@ -140,7 +140,7 @@
 .md-typeset .semester-rail__now { display: flex; align-items: baseline; gap: 8px; }
 
 .md-typeset .semester-rail__now b {
-  font-size: 23px;
+  font-size: var(--text-h1);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;
@@ -149,26 +149,26 @@
 
 .md-typeset .semester-rail__now em {
   font-style: normal;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--sc-ink3);
   font-variant-numeric: tabular-nums;
 }
 
-.md-typeset .semester-rail__now span { font-size: 12px; color: var(--sc-ink3); }
+.md-typeset .semester-rail__now span { font-size: var(--text-sm); color: var(--sc-ink3); }
 
 .md-typeset .semester-rail__facts { display: flex; gap: 22px; }
 .md-typeset .semester-rail__facts > div { text-align: right; }
-.md-typeset .semester-rail__facts .lab { display: block; font-size: 11px; color: var(--sc-ink3); }
+.md-typeset .semester-rail__facts .lab { display: block; font-size: var(--text-xs); color: var(--sc-ink3); }
 
 .md-typeset .semester-rail__facts b {
-  font-size: 15px;
+  font-size: var(--text-body);
   font-weight: 600;
   color: var(--sc-ink);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.md-typeset .semester-rail__facts small { font-size: 11px; font-weight: 400; color: var(--sc-ink3); margin-left: 2px; }
+.md-typeset .semester-rail__facts small { font-size: var(--text-xs); font-weight: 400; color: var(--sc-ink3); margin-left: 2px; }
 
 .md-typeset .semester-bar {
   display: grid;
@@ -178,7 +178,7 @@
   margin: 16px 0 8px;
 }
 
-.md-typeset .semester-bar i { display: block; background: var(--sc-line-2); border-radius: 3px; }
+.md-typeset .semester-bar i { display: block; background: var(--sc-line-2); border-radius: var(--radius-sm); }
 .md-typeset .semester-bar i.is-past { background: #d3dcee; }
 [data-md-color-scheme="slate"] .semester-bar i.is-past { background: rgba(255, 255, 255, 0.22); }
 .md-typeset .semester-bar i.is-exam { background: var(--sc-exam); }
@@ -194,12 +194,12 @@
   gap: 3px;
 }
 
-.md-typeset .semester-bar__months span { font-size: 10px; color: var(--sc-ink3); letter-spacing: 0.02em; padding-left: 1px; }
+.md-typeset .semester-bar__months span { font-size: var(--text-xs); color: var(--sc-ink3); letter-spacing: 0.02em; padding-left: 1px; }
 
 /* ---------- 03 校历网格 ---------- */
 .md-typeset .semester-cal {
   border: 1px solid var(--sc-line);
-  border-radius: 11px;
+  border-radius: var(--radius-md);
   background: var(--sc-card);
   box-shadow: var(--sc-shadow);
   overflow: hidden;
@@ -219,12 +219,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: var(--text-xs);
   color: var(--sc-ink3);
 }
 
 .md-typeset .sg--months { margin-bottom: 1px; }
-.md-typeset .sg--months span { font-size: 10px; color: var(--sc-ink3); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; }
+.md-typeset .sg--months span { font-size: var(--text-xs); color: var(--sc-ink3); letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; }
 .md-typeset .sg--head { margin-bottom: 3px; }
 
 .md-typeset .sg-wn {
@@ -232,9 +232,9 @@
   align-items: center;
   justify-content: center;
   height: 22px;
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   color: var(--sc-ink2);
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   font-variant-numeric: tabular-nums;
   cursor: default;
 }
@@ -250,7 +250,7 @@
   align-items: center;
   height: 37px;
   padding-top: 5px;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   background: transparent;
 }
 
@@ -258,7 +258,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   pointer-events: none;
   background: transparent;
   transition: background 0.12s;
@@ -267,7 +267,7 @@
 .md-typeset .sg-cd.is-hl::after { background: rgba(63, 111, 228, 0.08); }
 
 .md-typeset .sg-cd b {
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
@@ -278,7 +278,7 @@
 .md-typeset .sg-cd em {
   margin-top: 2px;
   font-style: normal;
-  font-size: 8px;
+  font-size: var(--text-xs);
   line-height: 1.25;
   letter-spacing: 0;
   white-space: nowrap;
@@ -286,7 +286,7 @@
   opacity: 0.9;
 }
 
-.md-typeset .sg-cd em.is-long { font-size: 7.5px; letter-spacing: -0.02em; }
+.md-typeset .sg-cd em.is-long { font-size: var(--text-xs); letter-spacing: -0.02em; }
 
 .md-typeset .sg-cd.is-we { background: var(--sc-we); }
 .md-typeset .sg-cd.is-out { opacity: 0.35; }
@@ -321,12 +321,12 @@
   background: var(--sc-card-2);
 }
 
-.md-typeset .semester-readout { font-size: 11.5px; color: var(--sc-ink2); font-variant-numeric: tabular-nums; }
+.md-typeset .semester-readout { font-size: var(--text-xs); color: var(--sc-ink2); font-variant-numeric: tabular-nums; }
 .md-typeset .semester-readout b { font-weight: 600; color: var(--sc-brand-ink); }
-.md-typeset .semester-hint { display: none; font-size: 10.5px; color: var(--sc-ink3); margin-left: 6px; }
+.md-typeset .semester-hint { display: none; font-size: var(--text-xs); color: var(--sc-ink3); margin-left: 6px; }
 
-.md-typeset .semester-legend { display: flex; align-items: center; gap: 12px; font-size: 10.5px; color: var(--sc-ink3); }
-.md-typeset .semester-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.md-typeset .semester-legend { display: flex; align-items: center; gap: 12px; font-size: var(--text-xs); color: var(--sc-ink3); }
+.md-typeset .semester-legend i { display: inline-block; width: 11px; height: 11px; border-radius: var(--radius-sm); margin-right: 4px; vertical-align: -1px; }
 .md-typeset .semester-legend .sw-hol { background: var(--sc-amber-wash); border: 1px solid var(--sc-amber-line); }
 .md-typeset .semester-legend .sw-exam { background: var(--sc-exam); }
 .md-typeset .semester-legend .sw-mid { background: var(--sc-mid); }
@@ -356,18 +356,18 @@
 .md-typeset .semester-events li:last-child { border-bottom: 0; }
 
 .md-typeset .semester-events time {
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--sc-ink3);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
-.md-typeset .semester-events time .wd { font-size: 10.5px; opacity: 0.8; margin-left: 4px; }
+.md-typeset .semester-events time .wd { font-size: var(--text-xs); opacity: 0.8; margin-left: 4px; }
 .md-typeset .semester-events time .dash { margin: 0 1px; opacity: 0.6; }
 
-.md-typeset .semester-events p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--sc-ink); }
+.md-typeset .semester-events p { margin: 0; font-size: var(--text-sm); line-height: 1.6; color: var(--sc-ink); }
 .md-typeset .semester-events b { font-weight: 500; }
-.md-typeset .semester-events .note { font-size: 12.5px; color: var(--sc-ink3); }
+.md-typeset .semester-events .note { font-size: var(--text-sm); color: var(--sc-ink3); }
 .md-typeset .semester-events .note::before { content: "·"; margin: 0 6px; opacity: 0.55; }
 
 /* ---------- 05 周次速查 ---------- */
@@ -375,10 +375,10 @@
   margin: 0;
   padding: 0;
   border: 1px solid var(--sc-line);
-  border-radius: 11px;
+  border-radius: var(--radius-md);
   background: var(--sc-card);
   box-shadow: none;
-  font-size: 13px;
+  font-size: var(--text-sm);
   overflow: hidden;
 }
 
@@ -390,7 +390,7 @@
   padding: 12px 16px;
   border: 0;
   background: transparent; /* Material 把 details 当提示框，标题带蓝底 */
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--sc-ink2);
   cursor: pointer;
@@ -411,7 +411,7 @@
 }
 
 .md-typeset .semester-lookup[open] summary::before { transform: rotate(45deg); }
-.md-typeset .semester-lookup summary span { font-size: 11px; font-weight: 400; color: var(--sc-ink3); }
+.md-typeset .semester-lookup summary span { font-size: var(--text-xs); font-weight: 400; color: var(--sc-ink3); }
 .md-typeset .semester-lookup summary:hover { background: var(--sc-card-2); }
 
 .md-typeset .semester-lookup table {
@@ -423,7 +423,7 @@
   border-collapse: collapse;
   background: transparent;
   box-shadow: none;
-  font-size: 12.5px;
+  font-size: var(--text-sm);
 }
 
 .md-typeset .semester-lookup th {
@@ -432,7 +432,7 @@
   border-top: 1px solid var(--sc-line);
   border-bottom: 1px solid var(--sc-line-2);
   background: transparent;
-  font-size: 10.5px;
+  font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: 0.04em;
   color: var(--sc-ink3);
@@ -457,12 +457,12 @@
 
 .md-typeset .semester-todo {
   margin: 14px 0 0;
-  font-size: 12px;
+  font-size: var(--text-sm);
   color: var(--sc-ink3);
   line-height: 1.7;
 }
 
-.md-typeset .semester-todo code { font-size: 11px; }
+.md-typeset .semester-todo code { font-size: var(--text-xs); }
 
 /* Material 会给表格套一层 shrink-wrap 容器，撑满卡片宽度 */
 .md-typeset .semester-lookup .md-typeset__scrollwrap { margin: 0; padding: 0; overflow-x: auto; }
@@ -478,9 +478,9 @@
 .md-typeset .semester-lookup em {
   display: inline-block;
   padding: 1px 5px;
-  border-radius: 3px;
+  border-radius: var(--radius-sm);
   font-style: normal;
-  font-size: 11px;
+  font-size: var(--text-xs);
   line-height: 1.5;
 }
 
@@ -496,10 +496,10 @@
   max-width: 100%;
   height: auto;
   border: 1px solid var(--sc-line);
-  border-radius: 11px;
+  border-radius: var(--radius-md);
 }
 
-.md-typeset .semester-figure figcaption { margin-top: 0.5rem; font-size: 0.8rem; color: var(--sc-ink3); }
+.md-typeset .semester-figure figcaption { margin-top: 0.5rem; font-size: var(--text-xs); color: var(--sc-ink3); }
 
 /* ---------- 窄屏 ---------- */
 @media screen and (max-width: 680px) {
@@ -509,7 +509,7 @@
   .md-typeset .semester-stat:nth-child(2) { border-bottom: 1px solid var(--sc-line-2); }
   .md-typeset .semester-hint { display: inline; }
   .md-typeset .semester-rail__top { gap: 12px; }
-  .md-typeset .semester-rail__now b { font-size: 20px; }
+  .md-typeset .semester-rail__now b { font-size: var(--text-h2); }
   .md-typeset .semester-rail__facts > div { text-align: left; }
   .md-typeset .semester-events li { grid-template-columns: 4.8rem 1fr; gap: 10px; }
 }

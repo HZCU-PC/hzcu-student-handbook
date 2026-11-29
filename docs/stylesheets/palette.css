@@ -29,7 +29,7 @@
   --hz-text: #15171f;
   --hz-text-strong: #0f1218;
   --hz-muted: #5b6272;
-  --hz-dim: #6e7587;
+  --hz-dim: #5f6675;   /* 4.34→5.01，正文级 AA 达标 */
 
   /* 主色 */
   --hz-accent: #3f6fe4;
@@ -41,7 +41,7 @@
   --hz-link: #3159c8;
 
   /* 强调色（星标、徽章） */
-  --hz-star: #a8760a;
+  --hz-star: #8a6008;   /* 白字对比 3.99→5.97 */
 
   /* 面层与悬停 */
   --hz-surface-1: rgba(16, 24, 40, 0.025);
@@ -304,7 +304,7 @@ body[data-md-color-scheme] {
 }
 
 .md-nav__link {
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   transition: background 120ms ease, color 120ms ease;
 }
 
@@ -347,7 +347,7 @@ body[data-md-color-scheme] .md-footer {
 .md-sidebar__scrollwrap::-webkit-scrollbar-thumb,
 .md-nav__scrollwrap::-webkit-scrollbar-thumb {
   background: var(--hz-line-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .md-sidebar__scrollwrap:hover::-webkit-scrollbar-thumb {
@@ -393,7 +393,7 @@ body[data-md-color-scheme] .md-footer {
 }
 
 .md-typeset code {
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: var(--hz-avatar);
   box-shadow: none;
 }
@@ -431,7 +431,7 @@ body[data-md-color-scheme] .md-footer {
 .md-typeset .md-button {
   color: var(--hz-accent-dark);
   border-color: var(--hz-line-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .md-typeset .md-button--primary {
@@ -457,7 +457,7 @@ body[data-md-color-scheme] .md-footer {
   color: var(--hz-accent-dark);
   background: var(--hz-panel);
   border: 1px solid var(--hz-line);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   box-shadow: var(--hz-shadow);
 }
 

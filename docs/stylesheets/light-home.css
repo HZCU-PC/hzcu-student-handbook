@@ -53,7 +53,12 @@
   width: 30px;
   height: 30px;
   object-fit: contain;
-  animation: zj-spin 3.7s linear infinite;
+  /* 原来是一直无限旋转，静止页面上持续抢注意力；改成悬停才转 */
+  animation: none;
+}
+
+.zj-logo-mark:hover {
+  animation: zj-spin 1.8s linear infinite;
 }
 
 @media (min-width: 992px) {
@@ -73,10 +78,10 @@
   padding-right: 0;
 }
 
-/* Material 默认把 .md-grid 限制在 61rem(976px)，导致导航卡片过窄、文字折行。
-   本页放宽到 76rem(1216px)，与原站 1200px 的容器宽度一致。 */
+/* 外壳宽度已由 extra.css 统一为铺满（左栏恒定），这里不再单独放宽容器，
+   否则本页会变成 76rem 居中、又比别的页面偏一截。 */
 .md-grid:has(.zjuers-light) {
-  max-width: 76rem;
+  max-width: none;
 }
 
 /* 本页没有标题锚点，隐藏右侧目录栏 */
@@ -102,7 +107,7 @@
   margin: 0;
   padding: 0;
   border: none;
-  font-size: 20px;
+  font-size: var(--text-h2);
   font-weight: 700;
   line-height: 1.4;
 }
@@ -152,7 +157,7 @@
   height: 50px;
   background: var(--z-card);
   border: 1px solid var(--z-line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 
@@ -183,7 +188,7 @@
   border: none;
   outline: none;
   background: transparent;
-  font-size: 16px;
+  font-size: var(--text-h3);
   color: var(--z-text);
 }
 
@@ -198,8 +203,8 @@
   background: var(--z-card);
   border: none;
   border-left: 1px solid var(--z-line);
-  color: var(--z-blue-soft);
-  font-size: 17px;
+  color: var(--hz-muted);   /* 原 #6f93ea 对白底仅 2.98:1 */
+  font-size: var(--text-h3);
   font-weight: 700;
   cursor: pointer;
   transition: background .25s ease, color .25s ease;
@@ -221,7 +226,7 @@
   padding: 14px 0 6px;
   background: var(--z-card);
   border: 1px solid var(--z-line);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   box-shadow: 0 6px 22px 0 var(--z-shadow);
 }
 
@@ -231,7 +236,7 @@
 
 .zj-engine-head {
   padding: 0 15px 10px;
-  font-size: 14px;
+  font-size: var(--text-body);
   color: var(--z-sub);
 }
 
@@ -256,8 +261,8 @@
   margin: 0;
   padding: 9px 6px;
   background: transparent;
-  border-radius: 4px;
-  font-size: 14px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-body);
   color: var(--z-text);
   cursor: pointer;
   list-style: none;
@@ -280,14 +285,14 @@
   height: 20px;
   flex: 0 0 auto;
   object-fit: contain;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   background: transparent;
 }
 
 .zj-rec {
   margin-top: 12px;
   padding-left: 4px;
-  font-size: 14px;
+  font-size: var(--text-body);
 }
 
 .zj-rec a {
@@ -319,7 +324,7 @@
 .zj-name {
   display: block;
   margin-bottom: 5px;
-  font-size: 16px;
+  font-size: var(--text-h3);
   font-weight: 400;
   color: var(--z-text);
 }
@@ -352,9 +357,9 @@
   min-height: 56px;
   padding: 4px 4px;
   background: var(--z-card);
-  border-radius: 2px;
+  border-radius: var(--radius-sm);
   text-align: center;
-  font-size: 14px;
+  font-size: var(--text-body);
   line-height: 1.25;
   color: var(--z-text);
   text-decoration: none;
@@ -362,10 +367,9 @@
 }
 
 .zj-links a:hover {
+  /* 只改颜色和描边：改字号会让整块网格重新排版，鼠标扫过时一直抖 */
   background: var(--z-blue);
   color: var(--z-hover-text);
-  font-size: 16px;
-  font-weight: 700;
   text-decoration: none;
 }
 
@@ -373,7 +377,7 @@
 .zj-footer {
   padding: 15px 10px 0;
   text-align: center;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--z-sub);
 }
 
