@@ -624,7 +624,7 @@ html[data-theme="dark"] .topbar{background:rgba(30,30,30,.88)}
   background:linear-gradient(135deg,rgba(255,255,255,.24),transparent 48%);
 }
 .brand-mark img{
-  position:relative;z-index:1;width:40px;height:44px;object-fit:contain;
+  position:relative;z-index:1;display:block;width:40px;height:40px;object-fit:contain;
   filter:drop-shadow(0 1px 1px rgba(0,0,0,.22));
 }
 .topbar::before{
@@ -774,17 +774,19 @@ html[data-theme="dark"] tr.year-row td{background:rgba(91,140,255,.08)}
 .map-head{position:relative;overflow:hidden}
 .map-head::after{
   content:"";position:absolute;right:-30px;bottom:-56px;width:188px;height:205px;
-  background:url("brand-emblem-deep.png") center/contain no-repeat;
+  background:#003f88;
+  -webkit-mask:url("brand-emblem.svg") center/contain no-repeat;
+  mask:url("brand-emblem.svg") center/contain no-repeat;
   opacity:.045;pointer-events:none;
 }
 html[data-theme="dark"] .map-head::after{
-  background-image:url("brand-emblem-light.png");opacity:.035;
+  background:#fff;opacity:.035;
 }
 .map-head > *{position:relative;z-index:1}
 
 /* 官方院徽在窄屏上收紧 */
 @media (max-width:600px){
   .brand-mark{width:42px;height:42px;border-radius:12px}
-  .brand-mark img{width:32px;height:35px}
+  .brand-mark img{width:32px;height:32px}
   .map-head::after{width:104px;height:114px;right:-10px;bottom:-30px;opacity:.04}
 }
