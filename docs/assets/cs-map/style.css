@@ -138,11 +138,13 @@ mark{background:#f6dfa8;color:inherit;border-radius:2px;padding:0 1px}
 .field-label .hint{font-weight:400;color:var(--faint);font-size:10.5px}
 .select{
   width:100%;appearance:none;-webkit-appearance:none;
+  color:var(--ink);color-scheme:inherit;
   padding:9px 30px 9px 10px;border:1px solid var(--line);border-radius:9px;
   background:var(--panel-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Cpath d='m3.5 5.5 3.5 3.5 3.5-3.5' fill='none' stroke='%236d7876' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center;
   font-size:12.5px;outline:none;
 }
-.select:focus{border-color:var(--teal-2);box-shadow:0 0 0 3px rgba(47,130,119,.12);background-color:#fff}
+.select:focus{border-color:var(--teal-2);box-shadow:0 0 0 3px rgba(47,130,119,.12);background-color:var(--panel)}
+.select option,.select optgroup{background-color:var(--panel);color:var(--ink)}
 
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:5px}

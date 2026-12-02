@@ -128,6 +128,7 @@ let NODE_MAP = new Map();
 let controlsYear = null;
 let drawerReturnFocus = null;
 let modalReturnFocus = null;
+let searchTimer = null;
 
 /* ── 小工具 ───────────────────────────────────────── */
 function groupBy(items, keyFn) {
@@ -647,6 +648,8 @@ function syncControls(st) {
 
 /* ── 主渲染 ───────────────────────────────────────── */
 function renderAll() {
+  clearTimeout(searchTimer);
+  searchTimer = null;
   normalizeState();
   const plans = currentPlans();
   const courses = filterCourses(plans);
@@ -801,12 +804,12 @@ function openCourse(id) {
     <p class="drawer-note">先修关系：原文件未提供课程先修关系；本图只表达课程归属与分类，不代表修读顺序。</p>
   `;
 
+  drawerReturnFocus = document.activeElement;
   $('#drawer').classList.add('on');
   $('#drawer').setAttribute('aria-hidden', 'false');
   $('#scrim').classList.add('on');
-  document.body.classList.add('locked');
+  syncDialogState();
   $('#drawerBody').scrollTop = 0;
-  drawerReturnFocus = document.activeElement;
   $('#drawerClose').focus();
 }
 
@@ -814,7 +817,7 @@ function closeDrawer() {
   $('#drawer').classList.remove('on');
   $('#drawer').setAttribute('aria-hidden', 'true');
   $('#scrim').classList.remove('on');
-  if (!$('#overviewWrap').classList.contains('on')) document.body.classList.remove('locked');
+  syncDialogState();
   if (drawerReturnFocus && document.contains(drawerReturnFocus)) drawerReturnFocus.focus();
   drawerReturnFocus = null;
 }
@@ -827,6 +830,16 @@ function setMobileFilters(open) {
 }
 
 /* ── 总览 ─────────────────────────────────────────── */
+function syncDialogState() {
+  const overviewOpen = $('#overviewWrap').classList.contains('on');
+  const drawerOpen = $('#drawer').classList.contains('on');
+  const dialogOpen = overviewOpen || drawerOpen;
+  $$('.topbar, .layout').forEach((el) => { el.inert = dialogOpen; });
+  $('#drawer').inert = !drawerOpen || overviewOpen;
+  $('#overviewWrap').inert = !overviewOpen;
+  document.body.classList.toggle('locked', dialogOpen);
+}
+
 function renderOverview() {
   const years = ['2025', '2026'];
   let rows = '';
@@ -864,14 +877,14 @@ function openOverview() {
   modalReturnFocus = document.activeElement;
   $('#overviewWrap').classList.add('on');
   $('#overviewWrap').setAttribute('aria-hidden', 'false');
-  document.body.classList.add('locked');
+  syncDialogState();
   $('#overviewClose').focus();
 }
 
 function closeOverview() {
   $('#overviewWrap').classList.remove('on');
   $('#overviewWrap').setAttribute('aria-hidden', 'true');
-  if (!$('#drawer').classList.contains('on')) document.body.classList.remove('locked');
+  syncDialogState();
   if (modalReturnFocus && document.contains(modalReturnFocus)) modalReturnFocus.focus();
   modalReturnFocus = null;
 }
@@ -936,14 +949,10 @@ function bindEvents() {
 
   $('#resetFilters').addEventListener('click', resetFilters);
 
-  let searchTimer = null;
   $('#search').addEventListener('input', (e) => {
-    const value = e.target.value;
+    state.query = e.target.value;
     clearTimeout(searchTimer);
-    searchTimer = setTimeout(() => {
-      state.query = value;
-      renderAll();
-    }, 120);
+    searchTimer = setTimeout(renderAll, 120);
   });
   $('#searchClear').addEventListener('click', () => {
     state.query = '';
@@ -1002,10 +1011,23 @@ function bindEvents() {
   });
 
   document.addEventListener('keydown', (e) => {
+    const dialog = $('#overviewWrap').classList.contains('on') ? $('#overviewWrap')
+      : $('#drawer').classList.contains('on') ? $('#drawer') : null;
+    if (e.key === 'Tab' && dialog) {
+      const focusable = $$('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', dialog)
+        .filter((el) => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (first && (!dialog.contains(document.activeElement) ||
+          (e.shiftKey ? document.activeElement === first : document.activeElement === last))) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+      return;
+    }
     if (e.key !== 'Escape') return;
-    if ($('#sidebar').classList.contains('open')) { setMobileFilters(false); return; }
     if ($('#overviewWrap').classList.contains('on')) { closeOverview(); return; }
     if ($('#drawer').classList.contains('on')) { closeDrawer(); return; }
+    if ($('#sidebar').classList.contains('open')) { setMobileFilters(false); return; }
     if (state.query) { state.query = ''; renderAll(); }
   });
 
@@ -1017,6 +1039,7 @@ function bindEvents() {
 /* ── 启动 ─────────────────────────────────────────── */
 function init() {
   bindEvents();
+  syncDialogState();
   renderAll();
 }
 init();

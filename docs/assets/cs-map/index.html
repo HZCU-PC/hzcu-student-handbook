@@ -154,7 +154,7 @@
 </div>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawerTitle">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawerTitle" inert>
   <div class="drawer-head">
     <div class="drawer-kicker" id="drawerKicker">课程详情</div>
     <h3 id="drawerTitle"></h3>
@@ -164,12 +164,12 @@
   <div class="drawer-body" id="drawerBody"></div>
 </aside>
 
-<div class="modal-wrap" id="overviewWrap" aria-hidden="true">
+<div class="modal-wrap" id="overviewWrap" aria-hidden="true" inert>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="overviewTitle">
     <button type="button" class="modal-close" id="overviewClose" aria-label="关闭总览">×</button>
     <h2 id="overviewTitle">培养方案总览</h2>
     <p class="modal-sub">计算机与计算科学学院 · 2025 / 2026 级 · 4 套方案 / 级</p>
-    <div class="table-wrap" id="overviewTable"></div>
+    <div class="table-wrap" id="overviewTable" tabindex="0" role="region" aria-label="培养方案对照表"></div>
     <div class="modal-notes" id="overviewNotes"></div>
   </div>
 </div>
