@@ -100,12 +100,6 @@ nav:
   - 食堂: dining.md
   - 校园风景: scenery.md
   - 学期安排: semester.md
-  - 培养方案详解:
-      - 学年总览: curriculum/index.md
-      - 培养方案知识地图: curriculum/knowledge-map.md
-      - 大一: curriculum/year-1.md
-      - 大二: curriculum/year-2.md
-      - 大三: curriculum/year-3.md
-      - 大四: curriculum/year-4.md
+  - 培养方案详解: curriculum/index.md
   - 轻首页: start.md
   - 内容进度: status.md
