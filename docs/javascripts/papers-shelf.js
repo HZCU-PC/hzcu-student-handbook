@@ -117,8 +117,11 @@ function apply() {
     if (sortKey === 'id') return pa.id.localeCompare(pb.id);
     return pa.year - pb.year || pa.id.localeCompare(pb.id);
   });
-  grid.innerHTML = '';
-  list.forEach(c => grid.appendChild(c));
+  /* 不再重建 DOM：原来每次筛选都 grid.innerHTML='' 再全量 appendChild，
+     285 张卡会触发整页重排。改成直接切 display + 用 order 控制排序。 */
+  const visible = new Set(list.map(c => c.dataset.id));
+  list.forEach((c, i) => { c.style.order = i; });
+  cards.forEach(c => { c.style.display = visible.has(c.dataset.id) ? '' : 'none'; });
   countEl.innerHTML = '<b>' + list.length + '</b> / ' + DATA.length + ' 篇';
   if (emptyEl) emptyEl.style.display = list.length ? 'none' : 'block';
   ORDER = list.map(c => BY[c.dataset.id]);
@@ -141,7 +144,13 @@ function bindGroup(group, key) {
 ['field', 'kind', 'country', 'org'].forEach(g => bindGroup(g, g));
 
 const qEl = document.getElementById('q');
-qEl.addEventListener('input', e => { state.q = e.target.value; apply(); });
+/* 输入防抖 120ms：原来每敲一个字都全量重排一次 */
+let qTimer = 0;
+qEl.addEventListener('input', e => {
+  const v = e.target.value;
+  clearTimeout(qTimer);
+  qTimer = setTimeout(() => { state.q = v; apply(); }, 120);
+});
 document.addEventListener('keydown', e => {
   if (e.key === '/' && document.activeElement !== qEl) { e.preventDefault(); qEl.focus(); }
 });

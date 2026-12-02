@@ -145,7 +145,7 @@
     }.repos-page .site-title{
       position: relative;
       margin: 0;
-      font-size: clamp(28px, 3vw, 40px);
+      font-size: var(--text-h1);
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: 1px;
@@ -157,7 +157,7 @@
       position: relative;
       margin: 16px 0 0;
       max-width: 900px;
-      font-size: 15px;
+      font-size: var(--text-body);
       line-height: 1.8;
       color: var(--muted);
     }.repos-page .site-intro .intro-kicker{
@@ -185,7 +185,7 @@
       border-radius: 0 8px 8px 0;
       background: none;
       font: inherit;
-      font-size: 15.5px;
+      font-size: var(--text-h3);
       font-weight: 700;
       letter-spacing: 0.4px;
       line-height: 1.3;
@@ -205,8 +205,8 @@
       display: block;
       width: 100%;
       padding: 6px 10px;
-      border-radius: 7px;
-      font-size: 13px;
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
       line-height: 1.5;
       color: var(--fg-muted);
       text-decoration: none;
@@ -223,9 +223,9 @@
       content: "＋";
       margin-right: 6px;
       color: rgba(91, 140, 255, 0.8);
-      font-size: 12px;
+      font-size: var(--text-sm);
     }.repos-page .reset-count{
-      font-size: 11.5px;
+      font-size: var(--text-xs);
       color: var(--dim);
       font-variant-numeric: tabular-nums;
     }.repos-page .side-group + .side-group{ margin-top: 4px; }.repos-page .cat-toggle{
@@ -235,10 +235,10 @@
       width: 100%;
       padding: 8px 10px;
       border: 0;
-      border-radius: 8px;
+      border-radius: var(--radius-md);
       background: none;
       font: inherit;
-      font-size: 13.5px;
+      font-size: var(--text-sm);
       font-weight: 650;
       letter-spacing: 0.2px;
       color: var(--fg-3);
@@ -251,13 +251,13 @@
       box-shadow: inset 2px 0 0 0 var(--accent);
     }.repos-page .cat-num{
       flex: none;
-      font-size: 11.5px;
+      font-size: var(--text-xs);
       font-weight: 700;
       color: var(--fg-num);
       font-variant-numeric: tabular-nums;
     }.repos-page .cat-name{ flex: 1; min-width: 0; }.repos-page .caret{
       flex: none;
-      font-size: 10px;
+      font-size: var(--text-xs);
       color: var(--dim);
       transition: transform 0.2s ease;
     }.repos-page .side-group.collapsed .caret{ transform: rotate(-90deg); }.repos-page .sub-list{
@@ -277,7 +277,7 @@
       border-radius: 0 7px 7px 0;
       background: none;
       font: inherit;
-      font-size: 12.5px;
+      font-size: var(--text-sm);
       line-height: 1.45;
       color: var(--fg-muted2);
       text-align: left;
@@ -294,7 +294,7 @@
       font-weight: 600;
     }.repos-page .sub-item:focus-visible{ outline: 2px solid var(--accent); outline-offset: -1px; }.repos-page .sub-item .sub-n{
       margin-left: 5px;
-      font-size: 11px;
+      font-size: var(--text-xs);
       color: var(--dim);
       font-variant-numeric: tabular-nums;
     }.repos-page .cat + .cat{ margin-top: 30px; }.repos-page .cat-head{
@@ -303,7 +303,7 @@
       gap: 10px;
       margin: 0 0 4px;
       padding: 0 10px;
-      font-size: 18px;
+      font-size: var(--text-h2);
       font-weight: 700;
       letter-spacing: 0.4px;
       color: var(--fg-title);
@@ -313,15 +313,15 @@
       justify-content: center;
       width: 26px;
       height: 26px;
-      border-radius: 8px;
+      border-radius: var(--radius-md);
       background: linear-gradient(135deg, rgba(91, 140, 255, 0.3), rgba(168, 85, 247, 0.18));
       border: 1px solid rgba(91, 140, 255, 0.3);
-      font-size: 12.5px;
+      font-size: var(--text-sm);
       color: var(--fg-catnum);
     }.repos-page .cat-note{
       margin: 0 0 12px;
       padding: 0 10px;
-      font-size: 13px;
+      font-size: var(--text-sm);
       line-height: 1.6;
       color: var(--dim);
     }.repos-page .sub{
@@ -334,7 +334,7 @@
       gap: 8px;
       margin: 0 0 6px;
       padding: 0 10px;
-      font-size: 14.5px;
+      font-size: var(--text-body);
       font-weight: 650;
       letter-spacing: 0.3px;
       color: var(--fg-2);
@@ -342,15 +342,15 @@
       content: "";
       width: 3px;
       height: 12px;
-      border-radius: 2px;
+      border-radius: var(--radius-sm);
       background: linear-gradient(180deg, #5b8cff, #a855f7);
       opacity: 0.9;
     }.repos-page .sub-head .sub-count{
       margin-left: 2px;
       padding: 1px 7px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       background: var(--surf-3);
-      font-size: 11px;
+      font-size: var(--text-xs);
       font-weight: 500;
       color: var(--dim);
       font-variant-numeric: tabular-nums;
@@ -364,7 +364,7 @@
       position: relative;
       padding: 12px 10px;
       border: 1px solid transparent;
-      border-radius: 10px;
+      border-radius: var(--radius-md);
       transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.4s ease;
       scroll-margin-top: 16px;
     }.repos-page .repo-item:hover{
@@ -375,7 +375,7 @@
       position: absolute;
       top: 13px;
       right: 16px;
-      font-size: 13px;
+      font-size: var(--text-sm);
       color: var(--link);
       opacity: 0;
       transform: translate(-3px, 3px);
@@ -389,7 +389,7 @@
       box-shadow: 0 0 0 1px rgba(91, 140, 255, 0.25), 0 0 26px -6px rgba(91, 140, 255, 0.55);
     }.repos-page .repo-name{
       display: inline-block;
-      font-size: 14px;
+      font-size: var(--text-body);
       font-weight: 600;
       letter-spacing: 0.1px;
       color: var(--fg-1);
@@ -398,18 +398,18 @@
     }.repos-page .repo-name:hover{ color: var(--link); }.repos-page .repo-name:focus-visible{
       outline: 2px solid var(--accent);
       outline-offset: 3px;
-      border-radius: 4px;
+      border-radius: var(--radius-sm);
     }.repos-page .repo-desc{
       margin: 5px 0 0;
-      font-size: 13px;
+      font-size: var(--text-sm);
       line-height: 1.6;
       color: var(--fg-desc);
     }.repos-page .repo-empty{
       margin: 0 10px;
       padding: 10px 12px;
       border: 1px dashed var(--b-4);
-      border-radius: 10px;
-      font-size: 13px;
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
       line-height: 1.6;
       color: var(--dim);
       background: var(--surf-1);
@@ -418,7 +418,7 @@
       gap: 14px;
       padding: 14px 16px;
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       background: var(--card-grad);
       transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
     }.repos-page .repo-item:hover{
@@ -439,7 +439,7 @@
       background-image: var(--img, none);
       background-size: cover;
       background-position: center;
-      font-size: 15px;
+      font-size: var(--text-body);
       font-weight: 700;
       color: var(--fg-avatar);
       overflow: hidden;
@@ -468,20 +468,20 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      font-size: 15px;
+      font-size: var(--text-body);
     }.repos-page .repo-stars{
       flex: none;
-      font-size: 12.5px;
+      font-size: var(--text-sm);
       font-weight: 600;
       color: var(--star);
       font-variant-numeric: tabular-nums;
-    }.repos-page .repo-desc{ margin: 4px 0 0; font-size: 13px; line-height: 1.55; color: var(--fg-desc); }.repos-page .repo-meta{
+    }.repos-page .repo-desc{ margin: 4px 0 0; font-size: var(--text-sm); line-height: 1.55; color: var(--fg-desc); }.repos-page .repo-meta{
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 14px;
       margin-top: 9px;
-      font-size: 12px;
+      font-size: var(--text-sm);
       color: var(--dim);
     }.repos-page .meta-item{ display: inline-flex; align-items: center; gap: 5px; }.repos-page .lang-dot{
       width: 8px;
@@ -498,10 +498,10 @@
       list-style: none;
     }.repos-page .repo-topics li{
       padding: 2px 8px;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       border: 1px solid rgba(91, 140, 255, 0.18);
       background: rgba(91, 140, 255, 0.1);
-      font-size: 11px;
+      font-size: var(--text-xs);
       line-height: 1.5;
       color: var(--fg-chip);
     }.repos-page .search-box{
@@ -512,14 +512,14 @@
       margin: 0 0 14px;
       padding: 7px 10px;
       border: 1px solid var(--line-strong);
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
       background: var(--surf-2);
       transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     }.repos-page .search-box:focus-within{
       border-color: rgba(91, 140, 255, 0.55);
       background: rgba(91, 140, 255, 0.08);
       box-shadow: 0 0 0 3px rgba(91, 140, 255, 0.12);
-    }.repos-page .search-icon{ flex: none; font-size: 15px; color: var(--dim); line-height: 1; }.repos-page .search-box input{
+    }.repos-page .search-icon{ flex: none; font-size: var(--text-body); color: var(--dim); line-height: 1; }.repos-page .search-box input{
       flex: 1;
       min-width: 0;
       border: 0;
@@ -527,10 +527,10 @@
       outline: none;
       color: var(--text);
       font: inherit;
-      font-size: 13px;
+      font-size: var(--text-sm);
     }.repos-page .search-box input::placeholder{ color: var(--dim); }.repos-page .search-box input::-webkit-search-cancel-button{ display: none; }.repos-page .search-count{
       flex: none;
-      font-size: 11.5px;
+      font-size: var(--text-xs);
       color: var(--dim);
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
@@ -541,16 +541,16 @@
       border: 0;
       background: none;
       color: var(--dim);
-      font-size: 12px;
+      font-size: var(--text-sm);
       cursor: pointer;
       line-height: 1;
     }.repos-page #searchClear:hover{ color: var(--fg-strong); }.repos-page .search-box.has-value #searchClear{ display: block; }.repos-page .no-result{
       margin: 20px 10px;
       padding: 22px;
       border: 1px dashed var(--b-5);
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       background: var(--surf-1);
-      font-size: 13.5px;
+      font-size: var(--text-sm);
       line-height: 1.7;
       color: var(--dim);
       text-align: center;
@@ -558,7 +558,7 @@
       background: var(--b-5);
       border: 3px solid transparent;
       background-clip: padding-box;
-      border-radius: 999px;
+      border-radius: var(--radius-pill);
     }.repos-page .region-sidebar::-webkit-scrollbar-thumb:hover, .repos-page .region-main::-webkit-scrollbar-thumb:hover{
       background: var(--scroll-hover);
       background-clip: padding-box;
@@ -574,7 +574,7 @@
       }.repos-page .region-header{ padding: 20px 22px; }.repos-page .search-box{
         width: 100%;
         margin: 0 0 12px;
-      }.repos-page .site-title{ font-size: 26px; }.repos-page .site-intro{ font-size: 13.5px; line-height: 1.7; }.repos-page .region-sidebar{
+      }.repos-page .site-title{ font-size: var(--text-h1); }.repos-page .site-intro{ font-size: var(--text-sm); line-height: 1.7; }.repos-page .region-sidebar{
         padding: 14px 12px;
         overflow: visible;
         max-height: none;
@@ -584,8 +584,8 @@
         padding: 6px 12px;
         border: 1px solid var(--line);
         border-image: none;
-        border-radius: 999px;
-        font-size: 12.5px;
+        border-radius: var(--radius-pill);
+        font-size: var(--text-sm);
       }.repos-page .all-body{
         padding-left: 0;
         border-left: 0;
@@ -599,15 +599,15 @@
         width: auto;
         padding: 5px 10px;
         border: 1px solid var(--line);
-        border-radius: 999px;
-        font-size: 12px;
+        border-radius: var(--radius-pill);
+        font-size: var(--text-sm);
       }.repos-page .side-nav{ display: flex; flex-wrap: wrap; gap: 6px; }.repos-page .side-group{ flex: 1 1 auto; }.repos-page .cat-toggle{
         width: auto;
         padding: 6px 12px;
         border: 1px solid var(--line);
-        border-radius: 999px;
-        font-size: 12.5px;
-      }.repos-page .caret{ display: none; }.repos-page .sub-list{ display: none; }.repos-page .region-main{ padding: 16px 14px 24px; }.repos-page .cat-head{ font-size: 16px; }
+        border-radius: var(--radius-pill);
+        font-size: var(--text-sm);
+      }.repos-page .caret{ display: none; }.repos-page .sub-list{ display: none; }.repos-page .region-main{ padding: 16px 14px 24px; }.repos-page .cat-head{ font-size: var(--text-h3); }
     }
 
 /* ===== 站内嵌入适配（repos-page） ===== */
@@ -648,7 +648,7 @@ body:has(.repos-page) .md-sidebar--secondary {
 }
 .repos-page {
   height: auto;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   overflow: visible;
 }
 .repos-page .app {
@@ -735,7 +735,7 @@ body:has(.repos-page):not([data-md-color-scheme="slate"]) .md-nav__title {
 .repos-page .app { grid-template-columns: 208px 1fr; }
 
 .repos-page .region-sidebar { padding-left: 6px; padding-right: 6px; }
-.repos-page .recent-item { font-size: 12.5px; }
+.repos-page .recent-item { font-size: var(--text-sm); }
 
 /* 给新生的选路提示（在页面正文里，不在 .repos-page 内部，所以用主题变量） */
 .repo-guide {
@@ -744,7 +744,7 @@ body:has(.repos-page):not([data-md-color-scheme="slate"]) .md-nav__title {
   border-left: 3px solid var(--md-primary-fg-color);
   border-radius: 0 8px 8px 0;
   background: var(--md-code-bg-color);
-  font-size: 0.86rem;
+  font-size: var(--text-sm);
   line-height: 1.7;
   color: var(--md-default-fg-color--light);
 }

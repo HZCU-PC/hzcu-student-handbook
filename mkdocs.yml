@@ -3,33 +3,46 @@ site_description: HZCU-学生宝典
 site_author: HZCU
 site_url: https://hzcu-pc.github.io/hzcu-student-handbook/
 
-copyright: HZCU-学生宝典
+copyright: >
+  HZCU-学生宝典 ·
+  <a href="https://github.com/HZCU-PC/hzcu-student-handbook" target="_blank" rel="noopener">GitHub 仓库</a> ·
+  <a href="https://github.com/HZCU-PC/hzcu-student-handbook/issues" target="_blank" rel="noopener">反馈问题</a>
 
 theme:
   name: material
   language: zh
   icon:
     logo: material/book-open-page-variant
+  favicon: assets/zjuers/ico.png
   features:
-    - header.autohide
+    # 注意：navigation.instant 暂未开启。
+    # 它替换内容区后不会重新执行页面脚本，论文/仓库/学期三个页面的
+    # 筛选与弹窗都依赖脚本在 DOMContentLoaded 时初始化，直接开会失效。
+    # 要开的话，先把这三个脚本改成订阅 document$ 且 init 幂等。
     - navigation.tracking
+    # 分组标题可点击进入分组首页
+    - navigation.indexes
+    # 页面底部上一页 / 下一页
+    - navigation.footer
     - navigation.top
+    # 右侧目录跟随滚动
+    - toc.follow
     - search.highlight
     - search.share
     - search.suggest
     - content.code.annotate
+    - content.code.copy
   palette:
+    # 配色一律由 stylesheets/palette.css 的 --hz-* 令牌接管，
+    # 这里只声明明暗两套 scheme，不要再写 primary / accent，
+    # 否则会出现两个颜色源、改哪个都不生效。
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: light blue
-      accent: deep purple
       toggle:
         icon: material/weather-sunny
         name: 切换到深色模式
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: cyan
-      accent: deep purple
       toggle:
         icon: material/weather-night
         name: 切换到浅色模式
@@ -39,6 +52,10 @@ markdown_extensions:
   - attr_list
   - md_in_html
   - footnotes
+  # 让 :material-xxx: 这类图标在正文和卡片里可用
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 plugins:
   - search:
@@ -52,14 +69,20 @@ extra:
   generator: false
 
 extra_css:
-  # palette.css 是全站唯一配色来源（取自 repositories 工作台），必须最先加载；
-  # 其余样式表只引用其中的 --hz-* 令牌。
+  # 加载顺序是有依赖的，不要随意调换：
+  # 1) tokens.css   尺寸令牌（字号/圆角/间距），必须最先，后面全靠它取值
+  # 2) palette.css  颜色令牌 --hz-* + 主题变量映射，全站唯一配色来源
+  # 3) extra.css    主题补丁（外壳宽度、时间线、知识地图）
+  # 4-7) 页面级样式，只影响各自页面，靠 body:has() 作用域隔离
+  # 8) refine.css   收口层，必须最后，负责排版对齐、焦点、响应式兜底、打印
+  - stylesheets/tokens.css
   - stylesheets/palette.css
   - stylesheets/extra.css
   - stylesheets/light-home.css
   - stylesheets/papers-workbench.css
   - stylesheets/repos-workbench.css
   - stylesheets/semester.css
+  - stylesheets/refine.css
 
 extra_javascript:
   - javascripts/papers-shelf.js
@@ -85,3 +108,4 @@ nav:
       - 大三: curriculum/year-3.md
       - 大四: curriculum/year-4.md
   - 轻首页: start.md
+  - 内容进度: status.md
