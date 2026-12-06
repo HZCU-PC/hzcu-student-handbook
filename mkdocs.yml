@@ -81,6 +81,7 @@ extra_css:
   - stylesheets/light-home.css
   - stylesheets/papers-workbench.css
   - stylesheets/repos-workbench.css
+  - stylesheets/repos-fresh.css
   - stylesheets/semester.css
   - stylesheets/refine.css
 
@@ -96,6 +97,7 @@ nav:
       - 论文网站导航: paper-sites.md
       - AI发展时间线: ai-timeline.md
   - 优质 GitHub 仓库介绍: repositories.md
+  - 新鲜 GitHub 仓库: repositories-fresh.md
   - 地图 · 拍照: map.md
   - 食堂: dining.md
   - 校园风景: scenery.md
