@@ -41,10 +41,4 @@
 | 考试周 | 1/12—1/20 | 全校停课考试，按考试安排表逐门确认时间地点，别只看课表。 |
 | 寒假 | 1/21 起 | 成绩一般在本学期结束后陆续出，补考安排看教务处通知。 |
 
-## 这一页怎么维护 {: .sp-h2 .is-plain }
 
-- 所有日期写在 `scripts/gen_semester_schedule.py` 顶部的 `DATA` 里，改完运行 `python scripts/gen_semester_schedule.py` 重新生成本页；
-- 新增节点就往 `events` 里加一行 `(开始日期, 结束日期或 None, 事项, 说明)`，关键节点和周次速查会一起更新；格子里的短标签在 `MARKS` 里加一行 `(开始日期, 结束日期或 None, 标签, 类型)`；
-- 下一学年开学后，把 `DATA` 换成新学年数据即可，页面结构不用动。
-
-<p class="semester-todo">学校发布的校历原图还没补。把教务处的校历长图存成 <code>docs/assets/semester/calendar-2026-2027-1.jpg</code>（文件名别改）后重跑 <code>python scripts/gen_semester_schedule.py</code>，这里会自动换成图片。</p>
