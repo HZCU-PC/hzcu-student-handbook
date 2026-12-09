@@ -345,11 +345,7 @@ def build_official() -> str:
             "<figcaption>教务处发布的校历原图（含作息时间表）</figcaption>"
             "</figure>"
         )
-    return (
-        '<p class="semester-todo">学校发布的校历原图还没补。把教务处的校历长图存成 '
-        f"<code>docs/{rel}</code>（文件名别改）后重跑 "
-        "<code>python scripts/gen_semester_schedule.py</code>，这里会自动换成图片。</p>"
-    )
+    return ""
 
 
 def build() -> str:
@@ -441,13 +437,6 @@ def build() -> str:
     )
     a("")
 
-    # ---- 维护说明（原样保留） ----
-    a("## 这一页怎么维护 {: .sp-h2 .is-plain }")
-    a("")
-    a("- 所有日期写在 `scripts/gen_semester_schedule.py` 顶部的 `DATA` 里，改完运行 `python scripts/gen_semester_schedule.py` 重新生成本页；")
-    a("- 新增节点就往 `events` 里加一行 `(开始日期, 结束日期或 None, 事项, 说明)`，关键节点和周次速查会一起更新；格子里的短标签在 `MARKS` 里加一行 `(开始日期, 结束日期或 None, 标签, 类型)`；")
-    a("- 下一学年开学后，把 `DATA` 换成新学年数据即可，页面结构不用动。")
-    a("")
     a(build_official())
     a("")
     return "\n".join(lines)

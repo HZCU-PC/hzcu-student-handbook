@@ -513,3 +513,8 @@
   .md-typeset .semester-rail__facts > div { text-align: left; }
   .md-typeset .semester-events li { grid-template-columns: 4.8rem 1fr; gap: 10px; }
 }
+
+/* ---------- 页尾留白：约四分之一屏高 ---------- */
+body:has(.sp-h2) .md-content__inner {
+  padding-bottom: 25vh;
+}
