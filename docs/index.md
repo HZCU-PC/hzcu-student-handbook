@@ -36,6 +36,14 @@
 
     [:octicons-arrow-right-24: 看仓库](repositories.md)
 
+-   :material-new-box:{ .lg .middle } **新鲜 GitHub 仓库**
+
+    ---
+
+    15 个最近冒头的项目，连坑一起写清楚，按四大类分九组。
+
+    [:octicons-arrow-right-24: 看新面孔](repositories-fresh.md)
+
 </div>
 
 ## 其他入口
@@ -48,7 +56,7 @@
 <span class="wip-badge">在建</span>
 
 **这一页还在补**：前言正文、校内地图、食堂、校园风景由小组成员陆续补写。
-**当前可用**：上面四个入口和「其他入口」里的三页都已经能正常使用。
+**当前可用**：上面五个入口和「其他入口」里的三页都已经能正常使用。
 **进度**：见[内容进度](status.md)。
 
 </div>

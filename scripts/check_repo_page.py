@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Consistency check for docs/repositories.md.
+"""Consistency check for the two 仓库 pages
+(docs/repositories.md and docs/repositories-fresh.md).
 
 Verifies the things that fail silently on the 仓库 page:
   * sidebar sub counts vs. the sub-section headings
@@ -17,11 +18,19 @@ import io
 import re
 import sys
 
-PATH = 'docs/repositories.md'
+PATHS = ['docs/repositories.md', 'docs/repositories-fresh.md']
 
 
 def main() -> int:
-    s = io.open(PATH, encoding='utf-8').read()
+    failed = 0
+    for path in PATHS:
+        failed |= check(path)
+    return 1 if failed else 0
+
+
+def check(path: str) -> int:
+    print('== %s' % path)
+    s = io.open(path, encoding='utf-8').read()
 
     nav_start = s.index('<nav class="side-nav"')
     nav = s[nav_start:s.index('</nav>')]
@@ -79,14 +88,14 @@ def main() -> int:
     if direct:
         problems.append('%d avatars still point at github.com directly' % direct)
 
-    print('cards: %d | subs: %d | groups: %d'
+    print('   cards: %d | subs: %d | groups: %d'
           % (total, len(body_subs), body.count('class="cat"')))
     if problems:
-        print('FAIL')
+        print('   FAIL')
         for p in problems:
-            print('  -', p)
+            print('   -', p)
         return 1
-    print('OK')
+    print('   OK')
     return 0
 
 

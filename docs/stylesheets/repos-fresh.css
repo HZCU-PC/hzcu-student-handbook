@@ -1,0 +1,262 @@
+/* ==========================================================================
+   「新鲜 GitHub 仓库」页 · 卡片内展开区的补充样式
+   ---------------------------------------------------------------
+   主体工作台（搜索框 / 侧栏 / 卡片）完全复用 repos-workbench.css，
+   这里只补两件事：
+     1) .repo-detail —— 卡片里「详细看看」的折叠区
+     2) 折叠区里的排版：小标题、表格、代码块、注意项
+   颜色一律取 .repos-page 里的 --fg-* / --line / --surf-* 令牌，
+   不新增颜色来源，深浅色自动跟着走。
+   ========================================================================== */
+
+/* ---------- 折叠开关 ---------- */
+/* 主题会把 <details> 当成 admonition 来画（蓝边 + 底色 + 内边距），
+   这里整块重置掉，只保留我们自己的虚线分隔。用 details.repo-detail
+   提高优先级，避免被 .md-typeset details 覆盖。 */
+.repos-page details.repo-detail {
+  display: block;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px dashed var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: var(--text-sm);
+  color: inherit;
+}
+
+.repos-page details.repo-detail > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 3px 10px 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surf-1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: var(--leading-normal);
+  color: var(--fg-chip);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+/* 主题给 details 自带的前置图标，这里不需要，统一清掉 */
+.repos-page .repo-detail > summary::before,
+.repos-page .repo-detail > summary::after {
+  content: none;
+  display: none;
+}
+
+.repos-page .repo-detail > summary::-webkit-details-marker {
+  display: none;
+}
+
+.repos-page .repo-detail > summary:hover,
+.repos-page .repo-detail > summary:focus-visible {
+  background: var(--accent-soft);
+  border-color: rgba(91, 140, 255, 0.45);
+  color: var(--fg-strong);
+  outline: none;
+}
+
+.repos-page .repo-detail .detail-label {
+  font-weight: 600;
+}
+
+.repos-page .repo-detail .detail-hint {
+  color: var(--dim);
+  font-size: var(--text-xs);
+}
+
+.repos-page .repo-detail .detail-caret {
+  font-size: var(--text-xs);
+  color: var(--dim);
+  transition: transform 0.2s ease;
+}
+
+.repos-page .repo-detail[open] > summary .detail-caret {
+  transform: rotate(180deg);
+}
+
+.repos-page .repo-detail[open] > summary {
+  margin-bottom: var(--space-3);
+  background: var(--accent-soft);
+  border-color: rgba(91, 140, 255, 0.45);
+  color: var(--fg-strong);
+}
+
+/* ---------- 展开后的正文 ---------- */
+.repos-page .detail-body {
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surf-1);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--fg-desc);
+}
+
+.repos-page .detail-body > *:first-child {
+  margin-top: 0;
+}
+
+.repos-page .detail-body > *:last-child {
+  margin-bottom: 0;
+}
+
+.repos-page .detail-body p {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+
+/* 小节标题：左侧渐变竖条，和 .sub-head 同一套视觉语言 */
+.repos-page .detail-body .dp-h {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-body);
+  font-weight: 650;
+  letter-spacing: 0.2px;
+  color: var(--fg-2);
+}
+
+.repos-page .detail-body .dp-h::before {
+  content: "";
+  width: 3px;
+  height: 12px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, #5b8cff, #a855f7);
+  opacity: 0.9;
+}
+
+.repos-page .detail-body ul,
+.repos-page .detail-body ol {
+  margin: 0 0 var(--space-2);
+  padding-left: 1.35em;
+}
+
+.repos-page .detail-body li {
+  margin: 3px 0;
+  line-height: var(--leading-relaxed);
+}
+
+.repos-page .detail-body li::marker {
+  color: var(--dim);
+}
+
+.repos-page .detail-body strong {
+  color: var(--fg-1);
+  font-weight: 650;
+}
+
+.repos-page .detail-body a {
+  color: var(--link);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.repos-page .detail-body a:hover {
+  text-decoration: underline;
+}
+
+/* 行内代码 */
+.repos-page .detail-body code {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surf-3);
+  font-family: ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, "Courier New", monospace;
+  font-size: 0.92em;
+  color: var(--fg-1);
+}
+
+/* 代码块 */
+.repos-page .detail-body .dp-pre {
+  margin: var(--space-2) 0 var(--space-3);
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surf-2);
+  overflow-x: auto;
+  line-height: 1.6;
+}
+
+.repos-page .detail-body .dp-pre code {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-xs);
+  white-space: pre;
+  color: var(--fg-2);
+}
+
+/* 表格 */
+.repos-page .detail-body .dp-table {
+  width: 100%;
+  margin: var(--space-2) 0 var(--space-3);
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  background: none;
+}
+
+.repos-page .detail-body .dp-table th,
+.repos-page .detail-body .dp-table td {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  line-height: var(--leading-normal);
+}
+
+.repos-page .detail-body .dp-table th {
+  background: var(--surf-3);
+  font-weight: 600;
+  color: var(--fg-2);
+}
+
+/* 出处 / 资料完整度：弱化处理，不和正文抢注意力 */
+.repos-page .detail-body .dp-meta {
+  margin: 0 0 var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px dashed var(--line);
+  font-size: var(--text-xs);
+  line-height: 1.7;
+  color: var(--dim);
+  word-break: break-word;
+}
+
+.repos-page .detail-body .dp-note {
+  margin: var(--space-3) 0 0;
+  padding: 7px 10px;
+  border-left: 2px solid var(--line-strong);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--surf-2);
+  font-size: var(--text-xs);
+  line-height: var(--leading-relaxed);
+  color: var(--dim);
+}
+
+.repos-page .detail-body .dp-note strong {
+  color: var(--fg-muted);
+}
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 767px) {
+  .repos-page .detail-body {
+    padding: var(--space-3);
+  }
+
+  .repos-page .repo-detail .detail-hint {
+    display: none;
+  }
+}
